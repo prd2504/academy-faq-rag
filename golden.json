@@ -1,0 +1,16 @@
+[
+  {"id": 1, "question": "What time is the Dadar weekday batch?", "expected_doc": "doc_dadar", "answerable": true, "keywords": ["4", "7", "pm"]},
+  {"id": 2, "question": "When does the Dadar weekend batch run?", "expected_doc": "doc_dadar", "answerable": true, "keywords": ["saturday", "11", "3"]},
+  {"id": 3, "question": "What are RBI Colony's batch timings?", "expected_doc": "doc_rbi", "answerable": true, "keywords": ["5", "7", "monday", "friday"]},
+  {"id": 4, "question": "Is there a badminton batch on Tuesday at RBI Colony?", "expected_doc": "doc_rbi", "answerable": true, "keywords": ["yes", "5", "7"]},
+  {"id": 5, "question": "What time is the early morning batch at Ruia on Monday?", "expected_doc": "doc_ruia", "answerable": true, "keywords": ["6", "7", "8", "9"]},
+  {"id": 6, "question": "Does Ruia have a Tuesday morning batch?", "expected_doc": "doc_ruia", "answerable": true, "keywords": ["yes", "6", "7"]},
+  {"id": 7, "question": "When is the Ruia Games Day?", "expected_doc": "doc_ruia", "answerable": true, "keywords": ["saturday", "7", "9"]},
+  {"id": 8, "question": "What days does Bhandup run batches?", "expected_doc": "doc_bhandup", "answerable": true, "keywords": ["tuesday", "thursday", "friday"]},
+  {"id": 9, "question": "What time does the Bhandup batch end?", "expected_doc": "doc_bhandup", "answerable": true, "keywords": ["7"]},
+  {"id": 10, "question": "How many centres does BBA Sports Academy have?", "expected_doc": "doc_general", "answerable": true, "keywords": ["four", "4"]},
+  {"id": 11, "question": "Which sport does the academy teach?", "expected_doc": "doc_general", "answerable": true, "keywords": ["badminton"]},
+  {"id": 12, "question": "What are the academy's fees?", "expected_doc": null, "answerable": false, "keywords": []},
+  {"id": 13, "question": "Who is the head coach at Dadar?", "expected_doc": null, "answerable": false, "keywords": []},
+  {"id": 14, "question": "Is there a batch on Sunday?", "expected_doc": null, "answerable": false, "keywords": []}
+]
