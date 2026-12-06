@@ -13,7 +13,10 @@ Nothing here is a toy dataset.
 
 - `corpus.py` — 5 documents, one per centre, real batch timings
 - `bm25.py` — hand-rolled Okapi BM25 (no dependencies, on purpose — the point
-  was understanding the mechanism, not calling a library)
+  was understanding the mechanism, not calling a library), with a short
+  stopword list
+- `retrieve.py` — metadata filter in front of BM25: if a question names
+  exactly one centre, only that centre's document can answer it
 - `generate.py` — Claude call that answers **only** from retrieved context,
   and says "I don't have that information" rather than guess. Same fail-closed
   instinct as the financial parser in JarvisOS: a wrong answer is worse than
@@ -24,8 +27,12 @@ Nothing here is a toy dataset.
 - `eval.py` — scores retrieval (top-1 hit rate) and generation (keyword match
   / correct refusal) separately, since "retrieved the right document" and
   "gave the right answer" are different failure modes.
+- `test_retrieval.py` — retrieval regression test, run by GitHub Actions on
+  every push (no API key needed)
 
-## Results (retrieval, run 19 Aug 2026)
+## Results (retrieval)
+
+### v1, 19 Aug 2026: plain BM25
 
 ```
 Retrieval: 9/11 top-1 hits on answerable questions
@@ -46,6 +53,24 @@ Both are the textbook argument for hybrid search (dense + lexical) over
 lexical alone, and I'd rather have found that out by hitting it than by
 reading about it.
 
+### v2, Dec 2026: stopwords + metadata filter
+
+```
+Retrieval: 11/11 top-1 hits on answerable questions
+```
+
+Each miss got the smallest fix that addresses its actual cause:
+
+| Miss | Root cause on inspection | Fix | Result |
+|---|---|---|---|
+| Bhandup "batch end" → `doc_dadar` | `the`: Dadar's doc says "The" twice, Bhandup's never does. A function word decided the ranking. | Stopword list in `tokenize()` | Fixed (10/11) |
+| RBI Colony "badminton … Tuesday" → `doc_general` | The rare word "badminton" outvoted the centre name. BM25 can't tell which words name the *subject*. | Metadata filter: a question naming one centre only searches that centre's doc | Fixed (11/11) |
+
+Caveat, stated plainly: 11 questions is a tiny set and these fixes were made
+while looking at it, so 11/11 is a regression floor, not an accuracy claim.
+Dense/hybrid retrieval is still the next step for questions that don't name
+a centre.
+
 ## Generation eval
 
 Not yet run — needs `ANTHROPIC_API_KEY` in the environment (get one at
@@ -55,6 +80,9 @@ console.anthropic.com; never commit it, `.env` is gitignored). Once set:
 export ANTHROPIC_API_KEY=sk-ant-...
 python3 eval.py
 ```
+
+Model defaults to `claude-haiku-5-5` (cheap, and the task is lookup, not
+reasoning); override with `ANTHROPIC_MODEL`.
 
 ## Honest scope
 

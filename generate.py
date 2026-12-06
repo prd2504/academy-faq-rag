@@ -18,7 +18,7 @@ def generate(question, context):
     if not api_key:
         return None, "NO_API_KEY"
     body = json.dumps({
-        "model": "claude-opus-5",
+        "model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"),
         "max_tokens": 200,
         "system": SYSTEM.format(context=context),
         "messages": [{"role": "user", "content": question}],

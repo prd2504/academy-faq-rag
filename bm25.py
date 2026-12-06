@@ -6,8 +6,17 @@ import re
 from collections import Counter
 
 
+# Function words that carry no retrieval signal. Without this, "the" decided
+# golden Q9: doc_dadar says "The" twice, doc_bhandup never does, so "What time
+# does the Bhandup batch end?" went to Dadar. Kept short and generic on purpose.
+STOPWORDS = frozenset(
+    "a an the is are was were be at on in of to for and or does do did what "
+    "when which who how many there it its this that with by from have has".split()
+)
+
+
 def tokenize(text):
-    return re.findall(r"[a-z0-9]+", text.lower())
+    return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOPWORDS]
 
 
 class BM25:
@@ -46,6 +55,9 @@ class BM25:
         ranked = sorted(zip(self.doc_ids, scores), key=lambda x: -x[1])
         return ranked
 
-    def retrieve(self, query, top_k=1):
+    def retrieve(self, query, top_k=1, allowed=None):
+        """allowed: optional set of doc ids to restrict to (metadata filter)."""
         ranked = self.score(query)
+        if allowed:
+            ranked = [r for r in ranked if r[0] in allowed]
         return ranked[:top_k]

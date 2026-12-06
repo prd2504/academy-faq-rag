@@ -5,12 +5,8 @@ questions, correct refusal for unanswerable ones. Deterministic on purpose --
 no LLM-as-judge here yet, and the README says exactly why."""
 import json
 from corpus import DOCS
-from bm25 import BM25
 from generate import generate
-
-ids = list(DOCS.keys())
-texts = [DOCS[i] for i in ids]
-bm25 = BM25(ids, texts)
+from retrieve import retrieve
 
 golden = json.load(open("golden.json"))
 
@@ -22,7 +18,7 @@ no_key = False
 rows = []
 
 for item in golden:
-    top = bm25.retrieve(item["question"], top_k=1)
+    top = retrieve(item["question"], top_k=1)
     top_doc = top[0][0] if top else None
 
     if item["answerable"]:
